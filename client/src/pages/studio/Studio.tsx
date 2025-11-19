@@ -4,6 +4,7 @@ import { APP_TITLE, getLoginUrl } from "@/const";
 import { trpc } from "@/lib/trpc";
 import { useParams, useLocation } from "wouter";
 import { Loader2, Play, Pause, Square, ChevronLeft, Download } from "lucide-react";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -12,6 +13,7 @@ import FitnessChart from "@/components/studio/FitnessChart";
 import DiversityChart from "@/components/studio/DiversityChart";
 import NodeEditor from "@/components/studio/NodeEditor";
 import AlgorithmSettings from "@/components/studio/AlgorithmSettings";
+import SolutionInspector from "@/components/studio/SolutionInspector";
 import { useWebSocket } from "@/hooks/useWebSocket";
 import { exportToJSON, exportToCSV, exportRunSummary } from "@/lib/export";
 
@@ -38,6 +40,8 @@ export default function Studio() {
   const [diversityData, setDiversityData] = useState<Array<{ generation: number; diversity: number }>>([]);
   const [currentGeneration, setCurrentGeneration] = useState(0);
   const [bestFitness, setBestFitness] = useState<number | null>(null);
+  const [bestSolution, setBestSolution] = useState<{ genome: number[]; fitness: number; generation: number; constraintViolations?: number } | null>(null);
+  const [lockedGenes, setLockedGenes] = useState<Set<number>>(new Set());
   
   // WebSocket connection for real-time telemetry
   useWebSocket({
@@ -65,6 +69,9 @@ export default function Studio() {
           diversity: data.diversity,
         }
       ].slice(-100));
+    },
+    onSolution: (solution) => {
+      setBestSolution(solution);
     },
     onRunStatus: (status) => {
       if (status === 'completed' || status === 'stopped') {
@@ -367,74 +374,42 @@ export default function Studio() {
 
         {/* Right Panel: Inspector */}
         <aside className="w-80 border-l border-slate-800 bg-slate-900 p-4 overflow-y-auto">
-          <h2 className="text-sm font-semibold mb-4 text-slate-400">INSPECTOR</h2>
-          
-          <div className="space-y-6">
-            <div>
-              <h3 className="text-xs font-medium mb-3 text-slate-500">Algorithm Settings</h3>
-              <div className="space-y-3">
-                <div>
-                  <label className="text-xs text-slate-400">Population Size</label>
-                  <input
-                    type="number"
-                    className="w-full mt-1 bg-slate-800 border border-slate-700 rounded px-3 py-2 text-sm"
-                    defaultValue={100}
-                  />
-                </div>
-                <div>
-                  <label className="text-xs text-slate-400">Max Generations</label>
-                  <input
-                    type="number"
-                    className="w-full mt-1 bg-slate-800 border border-slate-700 rounded px-3 py-2 text-sm"
-                    defaultValue={500}
-                  />
-                </div>
-                <div>
-                  <label className="text-xs text-slate-400">Mutation Rate</label>
-                  <input
-                    type="range"
-                    min="0"
-                    max="1"
-                    step="0.01"
-                    defaultValue={0.1}
-                    className="w-full mt-1"
-                  />
-                  <div className="text-xs text-slate-500 mt-1">0.1</div>
-                </div>
-                <div>
-                  <label className="text-xs text-slate-400">Crossover Rate</label>
-                  <input
-                    type="range"
-                    min="0"
-                    max="1"
-                    step="0.01"
-                    defaultValue={0.8}
-                    className="w-full mt-1"
-                  />
-                  <div className="text-xs text-slate-500 mt-1">0.8</div>
-                </div>
-              </div>
-            </div>
-
-            <div>
-              <h3 className="text-xs font-medium mb-3 text-slate-500">Surrogate Modeling</h3>
-              <div className="flex items-center gap-2 mb-2">
-                <input type="checkbox" id="surrogate" className="rounded" />
-                <label htmlFor="surrogate" className="text-sm">Enable AI Acceleration</label>
-              </div>
-              <p className="text-xs text-slate-600">
-                Use surrogate models for ~100x speedup on expensive fitness evaluations
-              </p>
-            </div>
-
-            <div>
-              <h3 className="text-xs font-medium mb-3 text-slate-500">Constraints</h3>
-              <div className="text-xs text-slate-600">No constraints defined</div>
-              <Button variant="outline" size="sm" className="w-full mt-2">
-                Add Constraint
-              </Button>
-            </div>
-          </div>
+          <Tabs defaultValue="settings" className="w-full">
+            <TabsList className="w-full grid grid-cols-2">
+              <TabsTrigger value="settings">Settings</TabsTrigger>
+              <TabsTrigger value="solution">Solution</TabsTrigger>
+            </TabsList>
+            
+            <TabsContent value="settings" className="mt-4">
+              <AlgorithmSettings
+                config={algorithmConfig}
+                onChange={setAlgorithmConfig}
+              />
+            </TabsContent>
+            
+            <TabsContent value="solution" className="mt-4">
+              <SolutionInspector
+                solution={bestSolution}
+                lockedGenes={lockedGenes}
+                onLockGene={(index) => {
+                  setLockedGenes(prev => new Set(prev).add(index));
+                  toast.info(`Gene ${index} locked`);
+                }}
+                onUnlockGene={(index) => {
+                  setLockedGenes(prev => {
+                    const newSet = new Set(prev);
+                    newSet.delete(index);
+                    return newSet;
+                  });
+                  toast.info(`Gene ${index} unlocked`);
+                }}
+                onInjectSolution={(genome) => {
+                  // TODO: Call backend to inject solution
+                  console.log('Injecting solution:', genome);
+                }}
+              />
+            </TabsContent>
+          </Tabs>
         </aside>
       </div>
 

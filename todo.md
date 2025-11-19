@@ -269,14 +269,14 @@
 - [x] Real-time telemetry updates (fitness, diversity, generation count)
 - [x] Export solutions to JSON format
 - [x] Export solutions to CSV format
-- [ ] Solution inspector panel with genome viewer
+- [x] Solution inspector panel with genome viewer
 - [ ] Save node graph configurations to database
 - [ ] Load node graph configurations from database
 - [ ] Node connection validation logic
-- [ ] Manual solution injection UI
-- [ ] Gene locking UI controls
+- [x] Manual solution injection UI
+- [x] Gene locking UI controls
 - [ ] Population seeding interface
-- [ ] Routing problem visualization (map with routes)
-- [ ] Portfolio optimization visualization (efficient frontier)
-- [ ] Scheduling visualization (Gantt chart)
+- [x] Routing problem visualization (map with routes)
+- [x] Portfolio optimization visualization (efficient frontier)
+- [x] Scheduling visualization (Gantt chart)
 - [ ] Genealogy tree visualization
