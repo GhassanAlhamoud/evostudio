@@ -9,6 +9,7 @@ import { toast } from "sonner";
 import DataUpload from "@/components/studio/DataUpload";
 import FitnessChart from "@/components/studio/FitnessChart";
 import DiversityChart from "@/components/studio/DiversityChart";
+import NodeEditor from "@/components/studio/NodeEditor";
 
 type ViewMode = 'blueprint' | 'live';
 
@@ -213,22 +214,7 @@ export default function Studio() {
         {/* Center Canvas */}
         <main className="flex-1 bg-slate-950 relative">
           {viewMode === 'blueprint' ? (
-            <div className="h-full flex items-center justify-center">
-              <div className="text-center space-y-4">
-                <div className="text-6xl mb-4">🧬</div>
-                <h2 className="text-2xl font-bold">Blueprint Mode</h2>
-                <p className="text-slate-400 max-w-md">
-                  Define your optimization problem using visual gene blocks and constraints.
-                  Drag and drop components to build your solution structure.
-                </p>
-                <div className="pt-4">
-                  <Button onClick={handleRun}>
-                    <Play className="w-4 h-4 mr-2" />
-                    Start Optimization
-                  </Button>
-                </div>
-              </div>
-            </div>
+            <NodeEditor projectId={Number(projectId)} />
           ) : (
             <div className="h-full overflow-y-auto p-6 space-y-6">
               <FitnessChart data={fitnessData} isRunning={runStatus === 'running'} />

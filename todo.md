@@ -233,3 +233,15 @@
 - [ ] CSV export for solutions
 - [ ] PDF report generation
 - [ ] Export UI controls
+
+
+### Visual Node Editor Implementation
+- [x] React Flow canvas setup
+- [x] Custom node types (Gene, Constraint, Objective, Data)
+- [x] Gene block nodes (Continuous, Discrete, Binary, Permutation, Categorical)
+- [x] Constraint builder nodes
+- [x] Objective function nodes
+- [x] Node palette with drag-and-drop
+- [x] Node connection validation
+- [ ] Save/load node configurations to database
+- [ ] Export node graph to JSON
