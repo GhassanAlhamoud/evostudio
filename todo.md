@@ -1,0 +1,182 @@
+# EvoStudio - Project TODO
+
+## Phase 1: Core Features
+
+### Database Schema & Models
+- [x] Projects table (id, user_id, name, description, problem_type, created_at, updated_at)
+- [x] Problem definitions table (genome_structure, constraints, data_sources, visualization_config)
+- [x] Optimization runs table (algorithm_config, status, best_fitness, generations_completed)
+- [x] Generation history table (telemetry data per generation)
+- [x] Solutions table (genome, fitness, constraint_violations, parent_ids for genealogy)
+- [x] Templates table (pre-built problem configurations)
+- [x] Challenges table (mastery challenge definitions)
+
+### Backend GA Engine
+- [x] Core genetic algorithm implementation with NumPy vectorization
+- [x] Gene types: Continuous, Discrete, Permutation, Binary, Categorical
+- [x] Selection methods: Tournament, Roulette, Rank-based, Elitism
+- [x] Crossover operators: SBX, BLX-α, Single-point, Two-point, Uniform, OX, PMX
+- [x] Mutation operators: Gaussian, Polynomial, Bit-flip, Swap, Inversion
+- [ ] Fitness function compiler from visual constraints
+- [ ] Multi-objective optimization (NSGA-II)
+- [x] Constraint handling with penalty methods
+- [x] Real-time execution with pause/resume/stop controls
+- [x] Manual solution injection for steering
+- [x] Gene locking mechanism
+
+### Surrogate Modeling
+- [ ] RBF (Radial Basis Functions) implementation
+- [ ] Kriging (Gaussian Process) implementation
+- [ ] Trust region management
+- [ ] Automatic model recalibration
+- [ ] Confidence score tracking (R² correlation)
+- [ ] Configurable surrogate usage ratio
+
+### tRPC API Procedures
+- [x] Project CRUD operations (create, list, get, update, delete)
+- [ ] Data upload and parsing (CSV/Excel)
+- [x] Run management (start, pause, resume, stop, inject)
+- [ ] Real-time telemetry streaming via WebSocket
+- [x] Solution retrieval and genealogy tracking
+- [ ] Export functionality (Excel, CSV, JSON, PDF)
+- [x] Template listing and loading
+- [x] Challenge listing and loading
+
+### Frontend - Visual Node Editor (Blueprint Mode)
+- [ ] React Flow integration for node-based interface
+- [ ] Gene block components (Continuous, Discrete, Permutation, Binary, Categorical)
+- [ ] Constraint builder with formula editor
+- [ ] Logic operators (IF/THEN/AND/OR/NOT)
+- [ ] Arithmetic operators (+, -, *, /, ^, sqrt, abs)
+- [ ] Aggregation functions (SUM, AVG, MIN, MAX, COUNT)
+- [ ] Wire connections between nodes
+- [ ] Real-time constraint validation
+- [ ] Data column mapping to gene blocks
+- [ ] Penalty function weight sliders
+
+### Frontend - Live Studio Mode (Execution)
+- [ ] Mode toggle between Blueprint and Live Studio
+- [ ] Real-time convergence plot (Best/Avg/Worst fitness)
+- [ ] Diversity heatmap visualization
+- [ ] Hardware monitor (CPU usage, evals/sec)
+- [ ] Surrogate accuracy display
+- [ ] Constraint violation counter
+- [ ] Pause/Resume/Stop controls
+- [ ] Manual solution editor (steering)
+- [ ] Gene locking UI
+- [ ] Population seeding interface
+
+### Frontend - Problem-Specific Visualizations
+- [ ] Routing problems: Interactive map with animated routes
+- [ ] Scheduling: Gantt chart with real-time updates
+- [ ] Packing: 3D container visualization (Three.js)
+- [ ] Portfolio: Efficient frontier plot
+- [ ] Generic: Parallel coordinates plot
+- [ ] Genealogy tree visualization
+- [ ] Mutation/crossover history
+
+### Frontend - Layout & Navigation
+- [ ] Left panel: Project library, data sources, saved experiments
+- [ ] Center canvas: Blueprint/Live Studio viewport
+- [ ] Right panel: Algorithm tuning, gene inspector, constraint manager
+- [ ] Bottom rail: Telemetry dashboard
+- [ ] Top bar: Run controls, export, settings
+
+### Data Integration
+- [ ] CSV file upload and parsing
+- [ ] Excel file upload and parsing
+- [ ] Automatic header detection
+- [ ] Column type inference (numeric/categorical)
+- [ ] Data preview table with statistics
+
+### Problem Templates (10 Ready-to-Run)
+- [ ] Vehicle Routing (CVRP) with map visualization
+- [ ] Portfolio Optimizer with efficient frontier
+- [ ] Nurse Rostering with Gantt chart
+- [ ] Job Shop Scheduling with machine utilization
+- [ ] Truss Design with stress visualization
+- [ ] Shelf Space Allocation with planogram
+- [ ] Cell Tower Placement with coverage heatmap
+- [ ] Wind Farm Layout with wind flow vectors
+- [ ] Ad Budget Allocation with ROI charts
+- [ ] Image Recreation with polygon evolution
+
+### Mastery Challenges (25 Unmodeled)
+- [ ] Tier 1 (Novice): 5 challenges with datasets
+- [ ] Tier 2 (Intermediate): 10 challenges with datasets
+- [ ] Tier 3 (Expert): 10 challenges with datasets
+
+### Export & Reporting
+- [ ] Excel export with solution values
+- [ ] CSV export for raw data
+- [ ] JSON export with full configuration
+- [ ] PDF report generation with charts
+- [ ] Python script generation (PyGAD equivalent)
+
+### Performance Optimization
+- [ ] NumPy vectorization for batch operations
+- [ ] Multi-core parallel evaluation
+- [ ] WebSocket for real-time updates
+- [ ] Client-side caching with IndexedDB
+- [ ] Lazy loading of templates
+
+### Testing
+- [ ] Unit tests for GA operators
+- [ ] Integration tests for tRPC procedures
+- [ ] Performance tests for population scaling
+- [ ] User acceptance tests for workflows
+
+### Documentation
+- [ ] Quick start guide (5-minute tutorial)
+- [ ] Problem modeling guide
+- [ ] Algorithm selection guide
+- [ ] Surrogate modeling explanation
+- [ ] Template walkthroughs
+- [ ] API reference documentation
+
+## Phase 2: Advanced Features (Future)
+
+### Advanced Algorithms
+- [ ] Particle Swarm Optimization (PSO)
+- [ ] Ant Colony Optimization (ACO)
+- [ ] Simulated Annealing
+- [ ] Hybrid GA-PSO
+- [ ] Memetic Algorithms (GA + Local Search)
+
+### Distributed Computing
+- [ ] Cloud bursting to serverless functions
+- [ ] GPU acceleration with CUDA/CuPy
+- [ ] Cluster support with MPI
+- [ ] Federated learning across users
+
+### Advanced Surrogate Models
+- [ ] Deep Neural Networks for fitness approximation
+- [ ] Ensemble surrogate models
+- [ ] Transfer learning from similar problems
+- [ ] Active learning sampling strategies
+
+### Collaboration Features
+- [ ] Team workspaces
+- [ ] Version control for experiments
+- [ ] Comments and annotations
+- [ ] Leaderboards for challenges
+
+### AI-Assisted Modeling
+- [ ] Auto-constraint detection from data
+- [ ] Smart parameter tuning (meta-optimization)
+- [ ] Problem type classifier
+- [ ] Natural language interface
+
+### Extended Problem Domains
+- [ ] Time series optimization
+- [ ] Neural architecture search
+- [ ] Hyperparameter tuning for ML
+- [ ] Game AI strategy evolution
+- [ ] Procedural content generation
+
+### Enterprise Features
+- [ ] SSO/LDAP integration
+- [ ] Audit logs for compliance
+- [ ] Role-based access control
+- [ ] API access for programmatic submission
+- [ ] Custom plugin system
