@@ -189,3 +189,47 @@
 - [x] Volume management for data persistence
 - [x] Environment variable configuration guide
 - [x] Phase 2 roadmap document created
+
+
+### GitHub Integration
+- [ ] Create GitHub repository
+- [ ] Push code to GitHub
+- [ ] Add README.md with project overview
+
+### CSV/Excel Data Upload
+- [ ] File upload component in Studio
+- [ ] CSV parsing with Papa Parse
+- [ ] Excel parsing with SheetJS
+- [ ] Data preview and column mapping
+- [ ] Store uploaded data in database
+
+### Real-Time Visualization
+- [ ] Fitness evolution line chart (best/avg/worst)
+- [ ] Population diversity chart
+- [ ] Convergence metrics display
+- [ ] Live update during optimization runs
+
+### WebSocket Streaming
+- [ ] WebSocket server setup
+- [ ] Client connection management
+- [ ] Telemetry data streaming
+- [ ] Real-time generation updates
+
+### Problem Templates
+- [ ] Vehicle Routing Problem (VRP) template
+- [ ] Portfolio Optimization template
+- [ ] Template selection UI
+- [ ] Template instantiation logic
+
+### Visual Node Editor
+- [ ] React Flow canvas integration
+- [ ] Gene block components (Continuous, Discrete, etc.)
+- [ ] Constraint builder nodes
+- [ ] Node connection logic
+- [ ] Save/load node configurations
+
+### Export Functionality
+- [ ] Excel export with formatting
+- [ ] CSV export for solutions
+- [ ] PDF report generation
+- [ ] Export UI controls
