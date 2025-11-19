@@ -28,6 +28,7 @@ import {
   scrambleMutation,
   calculateDiversity
 } from './operators';
+import { emitTelemetry, emitRunStatus, emitSolution } from '../_core/websocket';
 
 /**
  * Genetic Algorithm Engine
@@ -40,17 +41,20 @@ export class GeneticAlgorithmEngine {
   private population: Population = [];
   private runControl: RunControl;
   private generationCallbacks: Array<(stats: GenerationStats, population: Population) => void> = [];
+  private runId?: number;
 
   constructor(
     genomeStructure: GenomeStructure,
     config: AlgorithmConfig,
     fitnessFunction: FitnessFunction,
-    constraints: Constraint[] = []
+    constraints: Constraint[] = [],
+    runId?: number
   ) {
     this.genomeStructure = genomeStructure;
     this.config = config;
     this.fitnessFunction = fitnessFunction;
     this.constraints = constraints;
+    this.runId = runId;
     this.runControl = {
       status: 'pending',
       currentGeneration: 0,
@@ -397,6 +401,29 @@ export class GeneticAlgorithmEngine {
       // Notify callbacks
       for (const callback of this.generationCallbacks) {
         callback(stats, this.population);
+      }
+      
+      // Emit telemetry via WebSocket
+      if (this.runId) {
+        emitTelemetry(this.runId, {
+          generation: gen,
+          bestFitness: stats.bestFitness,
+          avgFitness: stats.avgFitness,
+          worstFitness: stats.worstFitness,
+          diversity: stats.diversityScore,
+          constraintViolations: stats.constraintViolations,
+        });
+        
+        // Emit best solution
+        const bestIndividual = this.population[0];
+        if (bestIndividual) {
+          emitSolution(this.runId, {
+            genome: bestIndividual.genome as number[],
+            fitness: bestIndividual.fitness,
+            generation: gen,
+            constraintViolations: bestIndividual.constraintViolations,
+          });
+        }
       }
 
       // Small delay to allow UI updates

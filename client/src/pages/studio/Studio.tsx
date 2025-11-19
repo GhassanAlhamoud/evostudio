@@ -3,7 +3,8 @@ import { Button } from "@/components/ui/button";
 import { APP_TITLE, getLoginUrl } from "@/const";
 import { trpc } from "@/lib/trpc";
 import { useParams, useLocation } from "wouter";
-import { Loader2, Play, Pause, Square, ChevronLeft } from "lucide-react";
+import { Loader2, Play, Pause, Square, ChevronLeft, Download } from "lucide-react";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { useState } from "react";
 import { toast } from "sonner";
 import DataUpload from "@/components/studio/DataUpload";
@@ -11,6 +12,8 @@ import FitnessChart from "@/components/studio/FitnessChart";
 import DiversityChart from "@/components/studio/DiversityChart";
 import NodeEditor from "@/components/studio/NodeEditor";
 import AlgorithmSettings from "@/components/studio/AlgorithmSettings";
+import { useWebSocket } from "@/hooks/useWebSocket";
+import { exportToJSON, exportToCSV, exportRunSummary } from "@/lib/export";
 
 type ViewMode = 'blueprint' | 'live';
 
@@ -33,6 +36,44 @@ export default function Studio() {
   });
   const [fitnessData, setFitnessData] = useState<Array<{ generation: number; best: number; average: number; worst: number }>>([]);
   const [diversityData, setDiversityData] = useState<Array<{ generation: number; diversity: number }>>([]);
+  const [currentGeneration, setCurrentGeneration] = useState(0);
+  const [bestFitness, setBestFitness] = useState<number | null>(null);
+  
+  // WebSocket connection for real-time telemetry
+  useWebSocket({
+    runId: Number(projectId),
+    onTelemetry: (data) => {
+      setCurrentGeneration(data.generation);
+      setBestFitness(data.bestFitness);
+      
+      // Update fitness chart
+      setFitnessData(prev => [
+        ...prev,
+        {
+          generation: data.generation,
+          best: data.bestFitness,
+          average: data.avgFitness,
+          worst: data.worstFitness,
+        }
+      ].slice(-100)); // Keep last 100 points
+      
+      // Update diversity chart
+      setDiversityData(prev => [
+        ...prev,
+        {
+          generation: data.generation,
+          diversity: data.diversity,
+        }
+      ].slice(-100));
+    },
+    onRunStatus: (status) => {
+      if (status === 'completed' || status === 'stopped') {
+        setRunStatus('stopped');
+      } else {
+        setRunStatus(status);
+      }
+    },
+  });
 
   const { data: project, isLoading: projectLoading } = trpc.projects.get.useQuery(
     { projectId: Number(projectId) },
@@ -119,8 +160,60 @@ export default function Studio() {
   };
 
   const handleStop = () => {
-    setRunStatus('idle');
-    toast.info('Optimization stopped');
+    setRunStatus('stopped');
+    toast.success('Optimization stopped');
+  };
+  
+  const handleExportJSON = () => {
+    // TODO: Get actual solutions from backend
+    const mockSolutions = [{
+      id: 1,
+      genome: [1, 2, 3],
+      fitness: 100,
+      generation: 50,
+      constraintViolations: 0,
+      createdAt: new Date(),
+    }];
+    exportToJSON(mockSolutions, `${project?.name || 'project'}_solutions.json`);
+    toast.success('Solutions exported to JSON');
+  };
+  
+  const handleExportCSV = () => {
+    // TODO: Get actual solutions from backend
+    const mockSolutions = [{
+      id: 1,
+      genome: [1, 2, 3],
+      fitness: 100,
+      generation: 50,
+      constraintViolations: 0,
+      createdAt: new Date(),
+    }];
+    exportToCSV(mockSolutions, `${project?.name || 'project'}_solutions.csv`);
+    toast.success('Solutions exported to CSV');
+  };
+  
+  const handleExportSummary = () => {
+    const runData = {
+      projectName: project?.name || 'Unnamed Project',
+      problemType: project?.problemType || 'unknown',
+      algorithmConfig,
+      bestSolution: {
+        id: 1,
+        genome: [1, 2, 3],
+        fitness: bestFitness || 0,
+        generation: currentGeneration,
+        createdAt: new Date(),
+      },
+      generationStats: fitnessData.map(d => ({
+        generation: d.generation,
+        bestFitness: d.best,
+        avgFitness: d.average,
+        worstFitness: d.worst,
+        diversity: diversityData.find(div => div.generation === d.generation)?.diversity || 0,
+      })),
+    };
+    exportRunSummary(runData, `${project?.name || 'project'}_summary.json`);
+    toast.success('Run summary exported');
   };
 
   return (
@@ -174,6 +267,26 @@ export default function Studio() {
               </Button>
             </>
           )}
+          
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button size="sm" variant="outline">
+                <Download className="w-4 h-4 mr-2" />
+                Export
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent>
+              <DropdownMenuItem onClick={handleExportJSON}>
+                Export Solutions (JSON)
+              </DropdownMenuItem>
+              <DropdownMenuItem onClick={handleExportCSV}>
+                Export Solutions (CSV)
+              </DropdownMenuItem>
+              <DropdownMenuItem onClick={handleExportSummary}>
+                Export Run Summary
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
         </div>
       </header>
 

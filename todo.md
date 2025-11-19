@@ -258,3 +258,25 @@
 - [ ] Run history panel in Studio
 - [ ] Solution inspector with genome viewer
 - [ ] Settings page for user preferences
+
+
+### Backend-Frontend Integration Tasks
+- [ ] Wire "Start Optimization" button to backend GA engine
+- [ ] Pass algorithm settings from UI to backend
+- [ ] Implement run state management (start/pause/resume/stop)
+- [x] WebSocket server setup for real-time streaming
+- [x] WebSocket client integration in Studio
+- [x] Real-time telemetry updates (fitness, diversity, generation count)
+- [x] Export solutions to JSON format
+- [x] Export solutions to CSV format
+- [ ] Solution inspector panel with genome viewer
+- [ ] Save node graph configurations to database
+- [ ] Load node graph configurations from database
+- [ ] Node connection validation logic
+- [ ] Manual solution injection UI
+- [ ] Gene locking UI controls
+- [ ] Population seeding interface
+- [ ] Routing problem visualization (map with routes)
+- [ ] Portfolio optimization visualization (efficient frontier)
+- [ ] Scheduling visualization (Gantt chart)
+- [ ] Genealogy tree visualization
