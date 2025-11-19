@@ -76,11 +76,11 @@
 - [ ] Mutation/crossover history
 
 ### Frontend - Layout & Navigation
-- [ ] Left panel: Project library, data sources, saved experiments
-- [ ] Center canvas: Blueprint/Live Studio viewport
-- [ ] Right panel: Algorithm tuning, gene inspector, constraint manager
-- [ ] Bottom rail: Telemetry dashboard
-- [ ] Top bar: Run controls, export, settings
+- [x] Left panel: Project library, data sources, saved experiments
+- [x] Center canvas: Blueprint/Live Studio viewport
+- [x] Right panel: Algorithm tuning, gene inspector, constraint manager
+- [x] Bottom rail: Telemetry dashboard
+- [x] Top bar: Run controls, export, settings
 
 ### Data Integration
 - [ ] CSV file upload and parsing
