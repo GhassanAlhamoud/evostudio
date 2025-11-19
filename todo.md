@@ -245,3 +245,16 @@
 - [x] Node connection validation
 - [ ] Save/load node configurations to database
 - [ ] Export node graph to JSON
+
+
+### Remaining UI Tasks
+- [x] Templates page with template cards and descriptions
+- [x] Template preview and "Use Template" functionality
+- [x] Challenges page with difficulty levels
+- [x] Challenge leaderboards and progress tracking
+- [ ] Export functionality (JSON, CSV for solutions)
+- [ ] Algorithm settings panel (population size, mutation rate, etc.)
+- [ ] Telemetry dashboard improvements
+- [ ] Run history panel in Studio
+- [ ] Solution inspector with genome viewer
+- [ ] Settings page for user preferences

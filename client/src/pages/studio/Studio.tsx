@@ -10,6 +10,7 @@ import DataUpload from "@/components/studio/DataUpload";
 import FitnessChart from "@/components/studio/FitnessChart";
 import DiversityChart from "@/components/studio/DiversityChart";
 import NodeEditor from "@/components/studio/NodeEditor";
+import AlgorithmSettings from "@/components/studio/AlgorithmSettings";
 
 type ViewMode = 'blueprint' | 'live';
 
@@ -18,7 +19,18 @@ export default function Studio() {
   const [, setLocation] = useLocation();
   const { user, loading: authLoading, isAuthenticated } = useAuth();
   const [viewMode, setViewMode] = useState<ViewMode>('blueprint');
-  const [runStatus, setRunStatus] = useState<'idle' | 'running' | 'paused'>('idle');
+  const [runStatus, setRunStatus] = useState<'idle' | 'running' | 'paused' | 'stopped'>('idle');
+  const [algorithmConfig, setAlgorithmConfig] = useState({
+    populationSize: 100,
+    maxGenerations: 500,
+    selectionMethod: 'tournament',
+    crossoverMethod: 'sbx',
+    mutationMethod: 'gaussian',
+    crossoverRate: 0.9,
+    mutationRate: 0.1,
+    elitismCount: 2,
+    tournamentSize: 3,
+  });
   const [fitnessData, setFitnessData] = useState<Array<{ generation: number; best: number; average: number; worst: number }>>([]);
   const [diversityData, setDiversityData] = useState<Array<{ generation: number; diversity: number }>>([]);
 

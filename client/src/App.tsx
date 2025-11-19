@@ -5,13 +5,17 @@ import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
-import Studio from "./pages/studio/Studio";
+import Templates from "./pages/Templates";
+import Challenges from "./pages/Challenges";
 import Projects from "./pages/Projects";
+import Studio from "./pages/studio/Studio";
 
 function Router() {
   return (
     <Switch>
       <Route path={"/"} component={Home} />
+      <Route path={"/templates"} component={Templates} />
+      <Route path={"/challenges"} component={Challenges} />
       <Route path={"/projects"} component={Projects} />
       <Route path={"/studio/:projectId"} component={Studio} />
       <Route path={"/404"} component={NotFound} />
