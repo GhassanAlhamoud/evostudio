@@ -253,8 +253,8 @@
 - [x] Challenges page with difficulty levels
 - [x] Challenge leaderboards and progress tracking
 - [ ] Export functionality (JSON, CSV for solutions)
-- [ ] Algorithm settings panel (population size, mutation rate, etc.)
-- [ ] Telemetry dashboard improvements
+- [x] Algorithm settings panel (population size, mutation rate, etc.)
+- [x] Telemetry dashboard improvements
 - [ ] Run history panel in Studio
 - [ ] Solution inspector with genome viewer
 - [ ] Settings page for user preferences
