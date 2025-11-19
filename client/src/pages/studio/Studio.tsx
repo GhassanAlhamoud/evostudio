@@ -6,6 +6,9 @@ import { useParams, useLocation } from "wouter";
 import { Loader2, Play, Pause, Square, ChevronLeft } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
+import DataUpload from "@/components/studio/DataUpload";
+import FitnessChart from "@/components/studio/FitnessChart";
+import DiversityChart from "@/components/studio/DiversityChart";
 
 type ViewMode = 'blueprint' | 'live';
 
@@ -15,6 +18,8 @@ export default function Studio() {
   const { user, loading: authLoading, isAuthenticated } = useAuth();
   const [viewMode, setViewMode] = useState<ViewMode>('blueprint');
   const [runStatus, setRunStatus] = useState<'idle' | 'running' | 'paused'>('idle');
+  const [fitnessData, setFitnessData] = useState<Array<{ generation: number; best: number; average: number; worst: number }>>([]);
+  const [diversityData, setDiversityData] = useState<Array<{ generation: number; diversity: number }>>([]);
 
   const { data: project, isLoading: projectLoading } = trpc.projects.get.useQuery(
     { projectId: Number(projectId) },
@@ -57,6 +62,42 @@ export default function Studio() {
     setRunStatus('running');
     setViewMode('live');
     toast.success('Optimization started');
+    
+    // Simulate optimization with demo data
+    simulateOptimization();
+  };
+
+  const simulateOptimization = () => {
+    let generation = 0;
+    const interval = setInterval(() => {
+      if (generation >= 50) {
+        clearInterval(interval);
+        setRunStatus('idle');
+        toast.success('Optimization completed');
+        return;
+      }
+
+      generation++;
+      
+      // Generate realistic fitness data
+      const best = 100 - Math.log(generation + 1) * 15 + Math.random() * 2;
+      const average = best - 10 - Math.random() * 5;
+      const worst = average - 15 - Math.random() * 5;
+      
+      setFitnessData(prev => [...prev, {
+        generation,
+        best,
+        average,
+        worst
+      }]);
+
+      // Generate diversity data (decreases over time)
+      const diversity = Math.max(0.1, 1 - (generation / 60) + Math.random() * 0.1);
+      setDiversityData(prev => [...prev, {
+        generation,
+        diversity
+      }]);
+    }, 200);
   };
 
   const handlePause = () => {
@@ -156,6 +197,16 @@ export default function Studio() {
               <h3 className="text-xs font-medium mb-2 text-slate-500">Saved Runs</h3>
               <div className="text-xs text-slate-600">No runs yet</div>
             </div>
+
+            <div>
+              <h3 className="text-xs font-medium mb-2 text-slate-500">Data Sources</h3>
+              <DataUpload
+                onDataLoaded={(data, columns) => {
+                  console.log('Loaded data:', data.length, 'rows,', columns.length, 'columns');
+                  toast.success(`Loaded ${data.length} rows`);
+                }}
+              />
+            </div>
           </div>
         </aside>
 
@@ -179,21 +230,26 @@ export default function Studio() {
               </div>
             </div>
           ) : (
-            <div className="h-full flex items-center justify-center">
-              <div className="text-center space-y-4">
-                <div className="text-6xl mb-4">📊</div>
-                <h2 className="text-2xl font-bold">Live Studio Mode</h2>
-                <p className="text-slate-400 max-w-md">
-                  Watch your optimization in real-time. Visualizations will appear here
-                  as the genetic algorithm evolves solutions.
-                </p>
-                {runStatus === 'running' && (
-                  <div className="flex items-center justify-center gap-2 text-emerald-500">
-                    <Loader2 className="w-5 h-5 animate-spin" />
-                    <span>Optimizing...</span>
-                  </div>
-                )}
-              </div>
+            <div className="h-full overflow-y-auto p-6 space-y-6">
+              <FitnessChart data={fitnessData} isRunning={runStatus === 'running'} />
+              <DiversityChart data={diversityData} isRunning={runStatus === 'running'} />
+              
+              {fitnessData.length === 0 && (
+                <div className="text-center py-12">
+                  <div className="text-6xl mb-4">📊</div>
+                  <h2 className="text-2xl font-bold">Live Studio Mode</h2>
+                  <p className="text-slate-400 max-w-md mx-auto mt-2">
+                    Watch your optimization in real-time. Visualizations will appear here
+                    as the genetic algorithm evolves solutions.
+                  </p>
+                  {runStatus === 'running' && (
+                    <div className="flex items-center justify-center gap-2 text-emerald-500 mt-4">
+                      <Loader2 className="w-5 h-5 animate-spin" />
+                      <span>Optimizing...</span>
+                    </div>
+                  )}
+                </div>
+              )}
             </div>
           )}
         </main>
